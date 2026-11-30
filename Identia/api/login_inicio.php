@@ -35,14 +35,6 @@ try {
     if (empty($credentials)) {
         throw new Exception("No tiene credenciales registradas");
     }
-    // DEBUG: Ver qué credenciales se están enviando
-    error_log("=== DEBUG LOGIN_INICIO ===");
-    error_log("Usuario: " . $user['username']);
-    error_log("Número de credenciales: " . count($credentials));
-    foreach ($credentials as $i => $cred) {
-        error_log("Credencial $i - Length: " . strlen($cred['credential_id']));
-        error_log("Credencial $i - Base64: " . base64_encode($cred['credential_id']));
-    }
 
     // 3. Preparar IDs de credenciales
     $credentialIds = [];
@@ -79,8 +71,6 @@ try {
             ];
         }
     }
-    error_log("Response allowCredentials count: " . count($response['publicKey']['allowCredentials']));
-    error_log("Response JSON: " . json_encode($response));
     echo json_encode($response);
 
 } catch (Exception $e) {
