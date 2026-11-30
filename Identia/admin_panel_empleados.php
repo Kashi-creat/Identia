@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     
     $_SESSION['flash_message'] = $response;
-    header('Location: test.php');
+    header('Location: admin_panel_empleados.php');
     exit();
 }
 ?>
