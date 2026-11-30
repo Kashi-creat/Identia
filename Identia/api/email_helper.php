@@ -10,14 +10,14 @@ function enviarEmailInvitacion($destinatario, $nombreCompleto, $username, $token
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'valentinboisserene88@gmail.com';  // ← CAMBIA ESTO
-        $mail->Password   = 'dcfr zbcu wwsq zohq';     // ← CAMBIA ESTO (App Password de Gmail)
+        $mail->Username   = getenv('SMTP_USER');  // configurar en el servidor (variable de entorno)
+        $mail->Password   = getenv('SMTP_PASS');  // App Password de Gmail, nunca en el código
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
         $mail->CharSet    = 'UTF-8';
 
         // Remitente y destinatario
-        $mail->setFrom('valentinboisserene88@gmail.com', 'Identia HR');
+        $mail->setFrom(getenv('SMTP_USER'), 'Identia HR');
         $mail->addAddress($destinatario, $nombreCompleto);
 
         // Contenido del email
